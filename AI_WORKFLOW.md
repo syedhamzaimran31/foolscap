@@ -5,10 +5,10 @@
 | Tool | Used for |
 |---|---|
 | Claude Code (Opus 5.6) | Planning, most of the implementation, browser testing, documents |
-| Codex CLI (GPT 6.2 Astra, low effort) | An independent review of the stack and scope before any code |
-| Codex CLI (GPT 6.3 Astra, low effort) | The first version of the test suite, local database runner and smoke test, then a read-only code review |
+| Codex CLI (GPT 6.2 Astra) | An independent review of the stack and scope before any code |
+| Codex CLI (GPT 6.3 Astra) | The first version of the test suite, local database runner and smoke test, then a read-only code review |
 
-I chose the stack and conventions, and set the working rules: Next.js, Axios, React Query, Zustand, React Hook Form, Zod, Prisma and shadcn/ui, with API calls kept out of components.
+I chose the stack: Next.js, Prisma with Postgres, React Query and Zod. I also set the rule that API calls stay out of components.
 
 The briefs given to Codex are in [docs/ai](docs/ai), including the decisions I took on its first review.
 
