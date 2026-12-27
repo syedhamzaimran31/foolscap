@@ -3,6 +3,7 @@
 A small shared document editor. You can write with rich text, import a file you already have, and share a document with someone who can either edit it or only read it.
 
 - **Live app:** https://foolscap-pi.vercel.app
+- **Code on GitHub:** https://github.com/syedhamzaimran31/foolscap
 - **What is in this submission:** [SUBMISSION.md](SUBMISSION.md)
 - **Design decisions:** [ARCHITECTURE.md](ARCHITECTURE.md)
 - **How I used AI:** [AI_WORKFLOW.md](AI_WORKFLOW.md)

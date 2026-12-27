@@ -2,6 +2,8 @@
 
 **Live app:** https://foolscap-pi.vercel.app
 
+**Code on GitHub:** https://github.com/syedhamzaimran31/foolscap
+
 **Video:** see [VIDEO_URL.txt](VIDEO_URL.txt)
 
 **Accounts:** no passwords. Choose Maya Chen, Omar Haddad or Priya Nair on the first screen, and switch from the menu in the top right. The [README](README.md) has a two-minute sharing walkthrough.
