@@ -33,6 +33,8 @@ Component > React Query hook > service > Axios client > API route > lib/document
 
 **Import.** Markdown and Word files are converted to HTML and then mapped onto the editor's own node types through an allowlist. Anything the mapper does not know contributes its text and nothing else.
 
+**Download.** The Word file is built in the browser from the same JSON the editor uses. PDF goes through the browser's print window with a print stylesheet, which keeps text selectable without running a headless browser on the server.
+
 **No access means "not found".** A person without access gets a 404, so a link never confirms that a document exists.
 
 **Sign-in.** Choosing a demo person sets a signed, HttpOnly cookie for seven days. The brief allows mocked accounts, and it lets a reviewer switch sides quickly. Real sign-in would replace one route.
@@ -54,5 +56,4 @@ Titles are last write wins, on purpose. They are short and easy to correct.
 
 1. Version history. Saves are already numbered, so keeping snapshots is a small step.
 2. Show when another person has the document open, to prevent conflicts earlier.
-3. Export to Markdown.
-4. Real sign-in with email links, then rate limits on import and save.
+3. Real sign-in with email links, then rate limits on import and save.

@@ -11,6 +11,7 @@ import { editorExtensions } from "@/lib/editor-extensions";
 import type { DocumentDetail, Person } from "@/types/document";
 import { loadPage } from "@/utils/load-page";
 import { DocumentTitle, type TitleHandle } from "./document-title";
+import { DownloadMenu } from "./download-menu";
 import { EditorToolbar } from "./editor-toolbar";
 import { SaveProblem } from "./save-problem";
 import { SaveStatus } from "./save-status";
@@ -48,7 +49,7 @@ export function DocumentEditor({ user, people, initialDocument }: Props) {
 
   return (
     <div className="min-h-dvh" inert={copying}>
-      <header className="sticky top-0 z-10 border-b bg-card">
+      <header className="print:hidden sticky top-0 z-10 border-b bg-card">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2 sm:px-4">
           <Button variant="ghost" size="icon" aria-label="Back to documents" onClick={() => void goBack()}>
             <ArrowLeft />
@@ -56,6 +57,7 @@ export function DocumentEditor({ user, people, initialDocument }: Props) {
           <DocumentTitle ref={title} id={document.id} title={document.title} canEdit={canEdit} />
           <div className="ml-auto flex items-center gap-3">
             {canEdit && <SaveStatus onRetry={() => void flush()} />}
+            {editor && <DownloadMenu title={document.title} editor={editor} />}
             {isOwner && <ShareDialog document={document} people={people} />}
             <UserMenu user={user} people={people} beforeLeave={saveEverything} />
           </div>
@@ -70,7 +72,7 @@ export function DocumentEditor({ user, people, initialDocument }: Props) {
           <SaveProblem title={document.title} editor={editor} onRetry={() => void flush()} onCopying={setCopying} onDiscard={discard} />
         )}
       </header>
-      <main className="mx-auto my-4 max-w-[816px] bg-card px-5 py-8 sm:my-8 sm:rounded-sm sm:border sm:px-20 sm:py-16">
+      <main className="print:m-0 print:max-w-none print:border-0 print:p-0 mx-auto my-4 max-w-[816px] bg-card px-5 py-8 sm:my-8 sm:rounded-sm sm:border sm:px-20 sm:py-16">
         {editor ? <EditorContent editor={editor} /> : <div className="min-h-[60vh]" aria-busy="true" />}
       </main>
     </div>

@@ -52,6 +52,12 @@ Open http://127.0.0.1:3000. This starts a real Postgres engine (PGlite) inside N
 | `npm run lint` | ESLint, with no warnings allowed |
 | `npm run smoke -- https://your-url` | Signs in as all three people on a running app, checks the main flow, and deletes what it created. Add `--keep` to delete nothing |
 
+## Editing and downloads
+
+- Text styles, font, size, colour, highlight, bold, italic, underline, strikethrough and links
+- Bulleted and numbered lists with indenting, alignment, quotes, clear formatting, undo and redo
+- **Download** saves a Word file. For a PDF it opens the browser's print window, where you choose "Save as PDF". Viewers can download too.
+
 ## File import
 
 Supported: **.txt**, **.md** and **.docx**, up to 1 MB. Each file becomes a new document that you own.
@@ -61,7 +67,12 @@ Supported: **.txt**, **.md** and **.docx**, up to 1 MB. Each file becomes a new 
 - Images are left out. A table row becomes one line of text.
 - A .txt file is taken literally, so `# hello` stays as typed.
 
+## Left out on purpose
+
+Live co-editing, comments, version history, real sign-in, and images and tables. I put the time into saving that can be trusted and access rules that hold. The [architecture note](ARCHITECTURE.md) gives the reason for each.
+
 ## Known limits
 
 - Edits by two people are not merged live. See the architecture note.
+- Import does not read fonts, sizes, colours or alignment from Word files.
 - The demo accounts are open to anyone with the link, so do not put anything private in the live app.

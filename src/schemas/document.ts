@@ -11,6 +11,20 @@ export const titleSchema = z.object({
   title: z.string().max(MAX_TITLE_LENGTH, `Use ${MAX_TITLE_LENGTH} characters or fewer.`),
 });
 
+export const linkSchema = z.object({
+  href: z
+    .string()
+    .trim()
+    .min(1, "Enter a web address.")
+    .transform((value) => (/^[a-z][a-z\d+.-]*:/i.test(value) ? value : `https://${value}`))
+    .refine((value) => /^mailto:.+@.+/i.test(value) || (/^https?:/i.test(value) && URL.canParse(value)), {
+      message: "Enter a web address such as example.com.",
+    }),
+});
+
+export type LinkInput = z.input<typeof linkSchema>;
+export type LinkOutput = z.output<typeof linkSchema>;
+
 export const createDocumentSchema = z.object({
   title: z.string().max(500).optional(),
   content: contentSchema.optional(),
