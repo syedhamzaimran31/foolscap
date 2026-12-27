@@ -1,0 +1,5 @@
+docs
+.local-db
+.env
+.env.*
+tests

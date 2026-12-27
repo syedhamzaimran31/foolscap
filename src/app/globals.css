@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-document: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-shared: var(--shared);
+  --color-shared-foreground: var(--shared-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  --background: #f1f4f2;
+  --foreground: #17211d;
+  --card: #ffffff;
+  --card-foreground: #17211d;
+  --popover: #ffffff;
+  --popover-foreground: #17211d;
+  --primary: #14574a;
+  --primary-foreground: #ffffff;
+  --secondary: #e3ebe7;
+  --secondary-foreground: #17211d;
+  --muted: #e9eeeb;
+  --muted-foreground: #54635c;
+  --accent: #e3ebe7;
+  --accent-foreground: #17211d;
+  --destructive: #ad2b1d;
+  --border: #d5ded9;
+  --input: #bcc9c2;
+  --ring: #14574a;
+  --shared: #fbe9d2;
+  --shared-foreground: #7a3f0b;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .document-body {
+    @apply min-h-[60vh] font-document text-[1.0625rem] leading-[1.7] outline-none;
+    overflow-wrap: anywhere;
+  }
+  .document-body > * + * {
+    margin-top: 0.75em;
+  }
+  .document-body h1 {
+    @apply text-[2rem] leading-tight font-semibold;
+  }
+  .document-body h2 {
+    @apply text-[1.5rem] leading-snug font-semibold;
+  }
+  .document-body h3 {
+    @apply text-[1.2rem] leading-snug font-semibold;
+  }
+  .document-body :is(h1, h2, h3):not(:first-child) {
+    margin-top: 1.25em;
+  }
+  .document-body ul {
+    @apply list-disc pl-6;
+  }
+  .document-body ol {
+    @apply list-decimal pl-6;
+  }
+  .document-body li + li {
+    margin-top: 0.25em;
+  }
+  .document-body blockquote {
+    @apply border-l-2 border-input pl-4 text-muted-foreground;
+  }
+  .document-body a {
+    @apply text-primary underline underline-offset-2;
+  }
+  .document-body code {
+    @apply rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.875em];
+  }
+  .document-body pre {
+    @apply overflow-x-auto rounded-md bg-muted p-4;
+  }
+  .document-body pre code {
+    @apply bg-transparent p-0;
+  }
+  .document-body hr {
+    @apply my-6 border-t border-input;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
