@@ -27,7 +27,7 @@ export function ColorMenu({ label, Icon, colors, current, resetLabel, onChange }
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon-sm" aria-label={label} title={label} className="relative">
+        <Button variant="ghost" size="icon-sm" aria-label={label} title={label} className="relative max-sm:size-11">
           <Icon />
           <span
             aria-hidden

@@ -54,7 +54,7 @@ Open http://127.0.0.1:3000. This starts a real Postgres engine (PGlite) inside N
 
 ## Editing and downloads
 
-- Text styles, font, size, colour, highlight, bold, italic, underline, strikethrough and links
+- Text styles, font, size, colour, highlight, bold, italic, underline, strikethrough and links, which open in a new tab when clicked
 - Bulleted and numbered lists with indenting, alignment, quotes, clear formatting, undo and redo
 - **Download** saves a Word file. For a PDF it opens the browser's print window, where you choose "Save as PDF". Viewers can download too.
 

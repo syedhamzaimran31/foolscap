@@ -20,7 +20,7 @@ export const safeStyle = {
 export const editorExtensions = [
   StarterKit.configure({
     heading: { levels: [1, 2, 3] },
-    link: { openOnClick: false, isAllowedUri: (href) => isSafeHref(href) },
+    link: { openOnClick: true, isAllowedUri: (href) => isSafeHref(href) },
   }),
   TextStyle,
   Color,

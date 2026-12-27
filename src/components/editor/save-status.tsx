@@ -21,7 +21,9 @@ export function SaveStatus({ onRetry }: { onRetry: () => void }) {
   const status = useSaveStatusStore((state) => state.status);
   const renaming = useIsMutating({ mutationKey: queryKeys.documents.rename }) > 0;
   const message = useSaveStatusStore((state) => state.message);
-  const { label, Icon, className } = display[renaming && status === "saved" ? "saving" : status];
+  const titleChanged = useSaveStatusStore((state) => state.titleChanged);
+  const titleStatus = renaming ? "saving" : titleChanged ? "unsaved" : "saved";
+  const { label, Icon, className } = display[status === "saved" ? titleStatus : status];
   return (
     <div className="flex items-center gap-1">
       <p role="status" title={message ?? undefined} className={`flex items-center gap-1.5 text-sm ${className}`}>

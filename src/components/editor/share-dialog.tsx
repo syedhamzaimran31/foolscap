@@ -102,6 +102,7 @@ function AddPersonForm({ documentId, available }: { documentId: string; availabl
 export function ShareDialog({ document, people }: { document: DocumentDetail; people: Person[] }) {
   const share = useShareDocument(document.id);
   const unshare = useUnshareDocument(document.id);
+  const busy = share.isPending || unshare.isPending;
   const taken = new Set([document.owner.id, ...document.shares.map((person) => person.id)]);
 
   return (
@@ -133,13 +134,14 @@ export function ShareDialog({ document, people }: { document: DocumentDetail; pe
                 <RoleSelect
                   label={`Access for ${person.name}`}
                   value={person.role}
-                  disabled={share.isPending}
+                  disabled={busy}
                   onChange={(role) => share.mutate({ userId: person.id, role })}
                 />
                 <Button
                   variant="ghost"
                   size="sm"
-                  disabled={unshare.isPending}
+                  className="ml-auto"
+                  disabled={busy}
                   aria-label={`Remove ${person.name}`}
                   onClick={() => unshare.mutate(person.id)}
                 >

@@ -14,7 +14,7 @@ export function ToolbarButton({ label, Icon, pressed, disabled, onClick }: Props
       disabled={disabled}
       onMouseDown={(event) => event.preventDefault()}
       onClick={onClick}
-      className="aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+      className="max-sm:size-11 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
     >
       <Icon />
     </Button>

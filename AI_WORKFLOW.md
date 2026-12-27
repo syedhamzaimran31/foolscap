@@ -34,7 +34,7 @@ The briefs given to Codex are in [docs/ai](docs/ai), including the decisions I t
 
 ## How it was checked
 
-- **33 automated tests** against a real Postgres engine, not mocks. The key ones: a person without access cannot read or change anything, and when two saves race, exactly one wins.
+- **33 automated tests.** The access, saving and sharing tests run real SQL on a Postgres engine, not mocks. The key ones: a person without access cannot read or change anything, and when two saves race, exactly one wins.
 - **A smoke test over HTTP** that signs in as all three people on a running app and covers import, sharing, a conflict, view-only access and removal of access.
 - **By hand in a browser:** typing and formatting, reload, rename, sharing, a real conflict between two people, and a phone-width layout.
 - **Type check, lint and production build** all pass.

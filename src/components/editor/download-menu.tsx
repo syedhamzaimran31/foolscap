@@ -36,7 +36,7 @@ export function DownloadMenu({ title, editor }: { title: string; editor: Editor 
           <span className="hidden sm:inline">Download</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64">
+      <DropdownMenuContent align="end" collisionPadding={12} className="w-64 max-sm:w-56">
         <DropdownMenuItem onSelect={() => void downloadWord()}>
           <FileText />
           Word document (.docx)

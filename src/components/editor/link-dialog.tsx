@@ -32,10 +32,11 @@ export function LinkDialog({ editor }: { editor: Editor }) {
   };
 
   const apply = handleSubmit(({ href }) => {
-    const chain = editor.chain().focus().extendMarkRange("link");
+    const chain = editor.chain().focus();
     if (editor.state.selection.empty && !isLink) {
       chain.insertContent({ type: "text", text: href, marks: [{ type: "link", attrs: { href } }] }).run();
     } else {
+      if (isLink) chain.extendMarkRange("link");
       chain.setLink({ href }).run();
     }
     setOpen(false);
@@ -50,7 +51,8 @@ export function LinkDialog({ editor }: { editor: Editor }) {
     <>
       <ToolbarButton label="Link" Icon={Link} pressed={isLink} onClick={show} />
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent 
+        <DialogContent
+          className="max-sm:top-4 max-sm:translate-y-0 max-sm:p-4"
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             editor.commands.focus();

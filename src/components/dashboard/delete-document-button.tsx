@@ -31,9 +31,9 @@ export function DeleteDocumentButton({ document }: { document: DocumentSummary }
           <Trash2 />
         </Button>
       </AlertDialogTrigger>
-      <AlertDialogContent>
+      <AlertDialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete “{document.title}”?</AlertDialogTitle>
+          <AlertDialogTitle className="wrap-anywhere">Delete “{document.title}”?</AlertDialogTitle>
           <AlertDialogDescription>
             {document.sharedWith.length > 0 && `${document.sharedWith.join(", ")} will lose access too. `}
             This cannot be undone.

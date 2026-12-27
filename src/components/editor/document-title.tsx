@@ -5,6 +5,7 @@ import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import { useForm } from "react-hook-form";
 import { useRenameDocument } from "@/hooks/mutations/use-document-mutations";
 import { MAX_TITLE_LENGTH, titleSchema, type TitleInput } from "@/schemas/document";
+import { useSaveStatusStore } from "@/stores/save-status-store";
 
 export type TitleHandle = { flush: () => Promise<boolean> };
 
@@ -12,11 +13,13 @@ type Props = { id: string; title: string; canEdit: boolean; ref?: Ref<TitleHandl
 
 export function DocumentTitle({ id, title, canEdit, ref }: Props) {
   const { mutateAsync } = useRenameDocument(id);
-  const { register, getValues, trigger, reset } = useForm<TitleInput>({
+  const setTitleChanged = useSaveStatusStore((state) => state.setTitleChanged);
+  const { register, getValues, trigger, reset, formState } = useForm<TitleInput>({
     resolver: zodResolver(titleSchema),
     values: { title },
     resetOptions: { keepDirtyValues: true },
   });
+  const { isDirty } = formState;
   const savedTitle = useRef(title);
   const saving = useRef<Promise<boolean> | null>(null);
 
@@ -46,6 +49,11 @@ export function DocumentTitle({ id, title, canEdit, ref }: Props) {
   };
 
   useImperativeHandle(ref, () => ({ flush }));
+
+  useEffect(() => {
+    setTitleChanged(isDirty);
+    return () => setTitleChanged(false);
+  }, [isDirty, setTitleChanged]);
 
   useEffect(() => {
     savedTitle.current = title;
